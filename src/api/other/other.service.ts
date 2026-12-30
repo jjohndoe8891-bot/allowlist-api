@@ -32,7 +32,8 @@ import { countSubNumbersInRange } from './other.utils';
 import { TransposeApiService } from '../../transpose-api/transpose-api.service';
 import { UpstreamProviderError } from '../../common/upstream-provider.error';
 
-const MAX_TOKEN_ID_PAGES = 100;
+// Alchemy serves 100 IDs per page, so this many pages can reach MAX_TOKEN_IDS.
+const MAX_TOKEN_ID_PAGES = 1_000;
 const MAX_TOKEN_IDS = 100_000;
 
 interface BlockPredictionContext {

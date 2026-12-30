@@ -23,6 +23,6 @@ export class AllowlistDescriptionRequestApiModel implements Omit<
   })
   @IsString()
   @MinLength(1)
-  @MaxLength(250)
+  @MaxLength(1000)
   readonly description: string;
 }
