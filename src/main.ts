@@ -10,7 +10,11 @@ async function bootstrap() {
   app.enableShutdownHooks();
   configureApiApplication(app);
   const envPort = +process.env.ALLOWLIST_APP_PORT;
-  await app.listen(envPort >= 0 || envPort < 65536 ? envPort : 3000);
+  await app.listen(
+    Number.isInteger(envPort) && envPort >= 0 && envPort < 65536
+      ? envPort
+      : 3000,
+  );
 }
 initEnv()
   .then(() => migrateDb())

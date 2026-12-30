@@ -11,7 +11,7 @@ The NestJS codebase lives in `src/`, with feature modules grouped by dependency 
 - `yarn new-endpoint <name>` scaffolds and wires a Nest controller/service pair.
 - `yarn create-migration <name>` generates SQL templates under `migrations/sqls`.
 - `yarn audit:production` and `yarn audit:all` enforce the high/critical advisory gates.
-- `yarn lambda:package && yarn lambda:package:verify` builds and validates the deployment artifact.
+- `yarn build && yarn sentry:sourcemaps:inject && yarn lambda:package && yarn lambda:package:verify` builds and validates the deployment artifact.
 
 ## Coding Style & Naming Conventions
 Use TypeScript with 2-space indentation and single quotes (Prettier defaults). Classes, modules, and providers follow Nest conventions (`PascalCase`), while files and functions use `kebab-case` and `camelCase`. Keep DTOs and validators near their consumers in the module folder. Always run `yarn lint` before opening a PR so ESLint/Prettier fixes land in the commit.

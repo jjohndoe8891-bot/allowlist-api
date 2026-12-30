@@ -82,7 +82,9 @@ dependencies, if introduced, target the same runtime generation.
 
 `yarn build` first uses the Nest compiler to preserve decorator metadata, then
 esbuild bundles the resulting entrypoints and their ESM dependencies into
-Node.js 24 CommonJS handlers. `yarn lambda:package` creates one reproducible
+Node.js 24 CommonJS handlers. Run `yarn sentry:sourcemaps:inject` after the
+build and before packaging, including for local verification. This step does
+not upload source maps. `yarn lambda:package` creates one reproducible
 `.serverless/allowlist-api.zip` from that `dist/` tree, migrations,
 configuration, and a frozen
 production-only dependency install. The artifact contains no compiler, test,

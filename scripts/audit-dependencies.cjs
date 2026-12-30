@@ -87,7 +87,14 @@ for (const finding of gatedFindings) {
     (candidate) =>
       candidate.id === finding.id && candidate.path === finding.path,
   );
-  if (exception && exception.expires >= today) {
+  const expires = exception?.expires;
+  if (
+    typeof expires === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(expires) &&
+    expires >= today &&
+    Number.isFinite(Date.parse(expires)) &&
+    new Date(expires).toISOString().slice(0, 10) === expires
+  ) {
     allowed.push({ ...finding, exception });
   } else {
     blocked.push(finding);
